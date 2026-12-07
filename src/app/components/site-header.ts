@@ -2,10 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
-/**
- * Reused on every page. On wide screens it is a top bar; under 720px the
- * links move into a thumb-friendly tab bar fixed to the bottom of the screen.
- */
+//headers for each pg
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink, RouterLinkActive, FormsModule],

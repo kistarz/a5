@@ -1,11 +1,8 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/**
- * Reused card for a single show: used on Watching, Recommended,
- * Finished, Waiting and Search. Page-specific controls are projected
- * into the card body with <ng-content>.
- */
+// Reused card for a show
+
 @Component({
   selector: 'app-anime-card',
   imports: [RouterLink],

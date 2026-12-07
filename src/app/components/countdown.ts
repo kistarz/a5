@@ -1,7 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Clock } from '../core/ui.services';
 
-/** Live countdown to a unix timestamp. "big" = sticker blocks, "small" = one pill. */
+// live countdown to the timestamp for release
+
 @Component({
   selector: 'app-countdown',
   template: `

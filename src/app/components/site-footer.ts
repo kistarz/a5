@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { SettingsService } from '../core/ui.services';
 
-/** Reused on every page: comfort settings (saved to IndexedDB) and data credit. */
+// footer for each page
 @Component({
   selector: 'app-site-footer',
   template: `

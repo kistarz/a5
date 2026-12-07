@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 
-/** 5-heart rating. Each heart is a real button, so it works by keyboard and screen reader. */
+// heart ratings
 @Component({
   selector: 'app-heart-rating',
   template: `
