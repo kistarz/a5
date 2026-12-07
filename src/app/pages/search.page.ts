@@ -59,7 +59,6 @@ import { Announcer } from '../core/ui.services';
   `,
 })
 export class SearchPage implements OnDestroy {
-  /** Filled from the ?q= query param (router component input binding). */
   readonly q = input<string | undefined>();
 
   protected lib = inject(LibraryService);
@@ -77,7 +76,6 @@ export class SearchPage implements OnDestroy {
   constructor() {
     effect(() => {
       const q = this.q() ?? '';
-      // Only react when the URL changes from outside (e.g. the header search box).
       untracked(() => {
         if (q && q !== this.term().trim()) {
           this.term.set(q);
@@ -91,7 +89,7 @@ export class SearchPage implements OnDestroy {
     clearTimeout(this.timer);
   }
 
-  /** Search as you type, waiting 450ms after the last key to go easy on the API. */
+  // searches even when still typing
   protected typed(value: string): void {
     this.term.set(value);
     clearTimeout(this.timer);
@@ -106,7 +104,7 @@ export class SearchPage implements OnDestroy {
     this.state.set('loading');
     try {
       const found = await this.api.search(q);
-      if (q !== this.term().trim()) return; // a newer search is on its way
+      if (q !== this.term().trim()) return;
       this.results.set(found);
       this.state.set('ready');
       this.status.set(`${found.length} result${found.length === 1 ? '' : 's'} for ${q}`);
