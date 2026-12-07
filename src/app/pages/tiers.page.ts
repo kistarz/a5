@@ -4,7 +4,7 @@ import { LibraryService } from '../core/library.service';
 import { LibraryEntry, TIERS, Tier } from '../core/models';
 import { Announcer } from '../core/ui.services';
 
-/** Rows top to bottom; null = the "Unranked" tray. */
+// Rows top to bottom
 const ROWS: (Tier | null)[] = [...TIERS, null];
 const ROW_COLORS: Record<string, string> = {
   S: 'var(--pink)', A: 'var(--blue)', B: 'var(--blue-pale)', C: 'var(--pink-pale)', D: 'var(--white)',
@@ -148,7 +148,7 @@ export class TiersPage {
     this.dragging = null;
   }
 
-  /** Arrow keys move a show between rows; focus follows the show. */
+  // arrow keys shortcut for moving shows
   protected key(ev: KeyboardEvent, e: LibraryEntry): void {
     const i = ROWS.indexOf(e.tier);
     let target: number | null = null;
