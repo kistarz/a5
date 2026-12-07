@@ -1,11 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Media, Recommendation, SequelInfo, displayTitle } from './models';
 
-/**
- * Talks to the public AniList GraphQL API (https://graphql.anilist.co).
- * No API key is needed for public data, and the API allows CORS,
- * so the browser can call it directly.
- */
+//anilist api
 const ENDPOINT = 'https://graphql.anilist.co';
 
 const MEDIA_FIELDS = `
@@ -57,7 +53,7 @@ export class AniListService {
     return json.data as T;
   }
 
-  /** Search anime by name. */
+  // search anime name
   async search(term: string): Promise<Media[]> {
     const data = await this.query<{ Page: { media: Media[] } }>(
       `query ($search: String) {
@@ -70,7 +66,7 @@ export class AniListService {
     return data.Page.media;
   }
 
-  /** One show's details. */
+  // anime details
   async getMedia(id: number): Promise<Media> {
     const data = await this.query<{ Media: Media }>(
       `query ($id: Int) { Media(id: $id, type: ANIME) { ${MEDIA_FIELDS} } }`,
@@ -79,7 +75,7 @@ export class AniListService {
     return data.Media;
   }
 
-  /** Fresh episode counts and airing times for several saved shows at once. */
+ // ep counts
   async getMany(ids: number[]): Promise<Media[]> {
     if (!ids.length) return [];
     const data = await this.query<{ Page: { media: Media[] } }>(
@@ -89,7 +85,7 @@ export class AniListService {
     return data.Page.media;
   }
 
-  /** Shows similar to the ones the user is watching, highest-rated first. */
+  // recced animes
   async recommendationsFor(ids: number[], exclude: Set<number>, limit = 4): Promise<Recommendation[]> {
     if (!ids.length) return [];
     const data = await this.query<{
@@ -107,7 +103,7 @@ export class AniListService {
       { ids: ids.slice(0, 10) },
     );
 
-    // Take one pick from each watched show in turn so the list stays varied.
+    // make reccs vary
     const pools = data.Page.media.map((m) =>
       m.recommendations.nodes
         .map((n) => n.mediaRecommendation)
@@ -128,7 +124,7 @@ export class AniListService {
     return picks;
   }
 
-  /** For each finished show, find its next season (if AniList knows of one). */
+  // find next season for a show
   async sequelsFor(ids: number[]): Promise<Map<number, SequelInfo | null>> {
     const result = new Map<number, SequelInfo | null>();
     if (!ids.length) return result;
@@ -157,7 +153,7 @@ export class AniListService {
 
     for (const m of data.Page.media) {
       const sequels = m.relations.edges.filter((e) => e.relationType === 'SEQUEL' && e.node.type === 'ANIME');
-      // Prefer one that is upcoming or airing; otherwise the first sequel at all.
+      // upcoming/airing then finished
       const edge =
         sequels.find((e) => e.node.status === 'NOT_YET_RELEASED' || e.node.status === 'RELEASING') ?? sequels[0];
       result.set(m.id, edge ? toSequel(edge.node) : null);
